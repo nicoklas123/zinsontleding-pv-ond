@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NicoKlas Oefenapp - Onderwerp & Persoonsvorm</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <style>
+        /* Specifieke NicoKlas Stijlen & Overrides */
+        body {
+            background-color: #e5e2db; /* gevel licht greige */
+            font-family: 'Verdana', sans-serif;
+        }
+
+        .strak-input {
+            background-color: #ffffff;
+            border: 1px solid #000000;
+            border-radius: 0px !important;
+            font-family: 'Verdana', sans-serif;
+            padding: 0.5rem;
+            width: 100%;
+        }
+
+        /* Print Protocol */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-full {
+                width: 100% !important;
+                max-width: 100% !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .a4-container {
+                min-h: auto !important;
+                box-shadow: none !important;
+            }
+        }
+
+        /* Custom accent voor sliders, checkboxes en radiobuttons */
+        input[type="range"], input[type="checkbox"], input[type="radio"] {
+            accent-color: #000000;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen">
+
+    <!-- Hoofdcontainer (Midden-effect) -->
+    <div class="max-w-7xl mx-auto">
+        
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            
+            <!-- 2. ZIJKANTIE (Aside - Instellingen) -->
+            <aside class="no-print p-6 h-fit text-black border border-black" style="background-color: #d1cdc3;">
+                <h2 class="text-[10px] font-bold uppercase tracking-widest text-black/50 mb-4">INSTELLINGEN</h2>
+                
+                <div class="space-y-6">
+                    <!-- Focus Oefening met compacte checkboxes -->
+                    <div>
+                        <label class="text-xs font-bold uppercase text-black mb-2 block">Focus Oefening</label>
+                        <div class="space-y-2 bg-white/50 p-3 border border-black/10">
+                            <label class="flex items-center gap-2 text-xs font-bold uppercase cursor-pointer select-none">
+                                <input type="checkbox" id="chkPv" checked class="w-4 h-4 rounded-none border border-black">
+                                pv
+                            </label>
+                            <label class="flex items-center gap-2 text-xs font-bold uppercase cursor-pointer select-none">
+                                <input type="checkbox" id="chkOnd" checked class="w-4 h-4 rounded-none border border-black">
+                                ond
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Niveaus met meerdere aanvinkvakjes -->
+                    <div>
+                        <label class="text-xs font-bold uppercase text-black mb-2 block">Niveaus (Mixen mogelijk)</label>
+                        <div class="space-y-2 bg-white/50 p-3 border border-black/10">
+                            <label class="flex items-center gap-2 text-xs font-bold uppercase cursor-pointer select-none">
+                                <input type="checkbox" id="chkNiveauEasy" checked class="w-4 h-4 rounded-none border border-black">
+                                niveau 1
+                            </label>
+                            <label class="flex items-center gap-2 text-xs font-bold uppercase cursor-pointer select-none">
+                                <input type="checkbox" id="chkNiveauMedium" class="w-4 h-4 rounded-none border border-black">
+                                niveau 2
+                            </label>
+                            <label class="flex items-center gap-2 text-xs font-bold uppercase cursor-pointer select-none">
+                                <input type="checkbox" id="chkNiveauHard" class="w-4 h-4 rounded-none border border-black">
+                                niveau 3
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Aantal zinnen optie -->
+                    <div>
+                        <label class="text-xs font-bold uppercase text-black mb-2 block">Aantal zinnen</label>
+                        <input type="number" id="numZinnen" min="1" max="300" value="15" class="strak-input text-xs font-bold">
+                    </div>
+
+                    <!-- Lay-out optie: Kolommen -->
+                    <div>
+                        <label class="text-xs font-bold uppercase text-black mb-2 block">Lay-out Kolommen</label>
+                        <div class="space-y-2 bg-white/50 p-3 border border-black/10">
+                            <label class="flex items-center gap-2 text-xs font-bold uppercase cursor-pointer select-none">
+                                <input type="radio" name="layoutKols" value="1" checked class="w-4 h-4 border border-black">
+                                1 kolom
+                            </label>
+                            <label class="flex items-center gap-2 text-xs font-bold uppercase cursor-pointer select-none">
+                                <input type="radio" name="layoutKols" value="2" class="w-4 h-4 border border-black">
+                                2 kolommen
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Lettergrootte Slider -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-xs font-bold uppercase text-black block">Lettergrootte</label>
+                            <span class="text-xs font-bold"><span id="fontSizeVal">16</span>px</span>
+                        </div>
+                        <input type="range" id="fontSizeSlider" min="14" max="24" value="16" class="w-full">
+                    </div>
+
+                    <!-- Tussenruimte Slider -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-xs font-bold uppercase text-black block">Tussenruimte</label>
+                            <span class="text-xs font-bold"><span id="lineHeightVal">40</span>px</span>
+                        </div>
+                        <input type="range" id="lineHeightSlider" min="20" max="80" value="40" class="w-full">
+                    </div>
+
+                    <!-- Knoppen -->
+                    <div class="pt-4 space-y-3">
+                        <button id="btnGenereer" class="w-full bg-black text-white text-xs font-bold uppercase tracking-widest py-4 border border-black hover:bg-zinc-800 transition-colors cursor-pointer">
+                            GENEREER
+                        </button>
+                        <button onclick="window.print();" class="w-full bg-white text-black text-xs font-bold uppercase tracking-widest py-4 border border-black hover:bg-gray-100 transition-colors cursor-pointer">
+                            PRINT
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 3. WERKBLAD (Main - Preview) -->
+            <main class="md:grid-cols-1 md:col-span-3 print-full">
+                <div id="a4Paper" class="a4-container bg-white shadow-lg p-12 min-h-[29.7cm] flex flex-col justify-between">
+                    
+                    <!-- Bovenkant Werkblad -->
+                    <div>
+                        <!-- Header -->
+                        <div class="flex justify-between items-end pb-4 border-b-2 border-black mb-8">
+                            <div>
+                                <h1 class="text-3xl font-black uppercase tracking-tighter flex items-center gap-3 flex-wrap">
+                                    ZINSONTLEDING 
+                                    <span id="badgeType" class="bg-black text-white text-xs px-2 py-1 font-bold tracking-widest align-middle">PV + OND</span>
+                                </h1>
+                            </div>
+                            <div class="text-[10px] font-bold text-gray-400 tracking-wider uppercase mb-1">
+                                NAAM: .......................................................
+                            </div>
+                        </div>
+
+                        <!-- Instructies -->
+                        <div class="mb-8 text-xs font-bold uppercase tracking-wide text-gray-600 bg-gray-50 p-3 border-l-2 border-black">
+                            <span id="instructieTekst">Omcirkel de persoonsvorm. Onderstreep het onderwerp.</span>
+                        </div>
+
+                        <!-- Oefeningen Inhoud Container -->
+                        <div id="oefeningenContainer" class="grid grid-cols-1 gap-x-8">
+                            <!-- Dynamisch gegenereerde items komen hier -->
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="flex justify-end pt-8 mt-12 border-t border-gray-100">
+                        <span class="text-[9px] text-gray-300 font-bold uppercase tracking-wider">CC BY-NC-SA 4.0 NicoKlas</span>
+                    </div>
+
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <!-- 4. JAVASCRIPT & FUNCTIONALITEIT -->
+    <script>
+        // Databank met 100 zinnen per niveau (Totaal = 300)
+        const zinnenDatabase = {
+            easy: [
+                { text: "De hond slaapt.", pv: "slaapt", ond: "De hond" },
+                { text: "De kok bakt.", pv: "bakt", ond: "De kok" },
+                { text: "De vogel vliegt.", pv: "vliegt", ond: "De vogel" },
+                { text: "Het kind speelt.", pv: "speelt", ond: "Het kind" },
+                { text: "De man loopt.", pv: "loopt", ond: "De man" },
+                { text: "De kat wint.", pv: "wint", ond: "De kat" },
+                { text: "Het water kookt.", pv: "kookt", ond: "Het water" },
+                { text: "De zon schijnt.", pv: "schijnt", ond: "De zon" },
+                { text: "De boom groeit.", pv: "groeit", ond: "De boom" },
+                { text: "Het meisje lacht.", pv: "lacht", ond: "Het meisje" },
+                { text: "De baby huilt.", pv: "huilt", ond: "De baby" },
+                { text: "De auto stopt.", pv: "stopt", ond: "De auto" },
+                { text: "De bus rijdt.", pv: "rijdt", ond: "De bus" },
+                { text: "De vis zwemt.", pv: "zwemt", ond: "De vis" },
+                { text: "De klok tikt.", pv: "tikt", ond: "De klok" },
+                { text: "De leraar praat.", pv: "praat", ond: "De leraar" },
+                { text: "De wind waait.", pv: "waait", ond: "De wind" },
+                { text: "De bal rolt.", pv: "rolt", ond: "De bal" },
+                { text: "De deur sluit.", pv: "sluit", ond: "De deur" },
+                { text: "Het vuur brandt.", pv: "brandt", ond: "Het vuur" },
+                { text: "De oma breit.", pv: "breit", ond: "De oma" },
+                { text: "De opa leest.", pv: "leest", ond: "De opa" },
+                { text: "Het ijs smelt.", pv: "smelt", ond: "Het ijs" },
+                { text: "De trein vertrekt.", pv: "vertrekt", ond: "De trein" },
+                { text: "De kikker springt.", pv: "springt", ond: "De kikker" },
+                { text: "Het schaap blaat.", pv: "blaat", ond: "Het schaap" },
+                { text: "De koe loeit.", pv: "loeit", ond: "De koe" },
+                { text: "Het paard rent.", pv: "rent", ond: "Het paard" },
+                { text: "De leeuw brult.", pv: "brult", ond: "De leeuw" },
+                { text: "De klok slaat.", pv: "slaat", ond: "De klok" },
+                { text: "De wekker gaat.", pv: "gaat", ond: "De wekker" },
+                { text: "De plant bloeit.", pv: "bloeit", ond: "De plant" },
+                { text: "Het fruit valt.", pv: "valt", ond: "Het fruit" },
+                { text: "De muis piept.", pv: "piept", ond: "De muis" },
+                { text: "De slang kruipt.", pv: "kruipt", ond: "De slang" },
+                { text: "De kip legt.", pv: "legt", ond: "De kip" },
+                { text: "De haan kraait.", pv: "kraait", ond: "De haan" },
+                { text: "De eend kwakt.", pv: "kwakt", ond: "De eend" },
+                { text: "De wolf huilt.", pv: "huilt", ond: "De wolf" },
+                { text: "De ster straalt.", pv: "straalt", ond: "De ster" },
+                { text: "De sneeuw valt.", pv: "valt", ond: "De sneeuw" },
+                { text: "De regen stroomt.", pv: "stroomt", ond: "De regen" },
+                { text: "De fluit klinkt.", pv: "klinkt", ond: "De fluit" },
+                { text: "De bel rinkelt.", pv: "rinkelt", ond: "De bel" },
+                { text: "De boer werkt.", pv: "werkt", ond: "De boer" },
+                { text: "De bakker kneedt.", pv: "kneedt", ond: "De bakker" },
+                { text: "De fietser trapt.", pv: "trapt", ond: "De fietser" },
+                { text: "De loper zweet.", pv: "zweet", ond: "De loper" },
+                { text: "De vlieg zoemt.", pv: "zoemt", ond: "De vlieg" },
+                { text: "De grap slaagt.", pv: "slaagt", ond: "De grap" },
+                // Nieuwe toevoegingen Niveau 1 (51-100)
+                { text: "De pan lekt.", pv: "lekt", ond: "De pan" },
+                { text: "Het glas breekt.", pv: "breekt", ond: "Het glas" },
+                { text: "De verf droogt.", pv: "droogt", ond: "De verf" },
+                { text: "De pen schrijft.", pv: "schrijft", ond: "De pen" },
+                { text: "Het boek valt.", pv: "valt", ond: "Het boek" },
+                { text: "De lamp brandt.", pv: "brandt", ond: "De lamp" },
+                { text: "De muur staat.", pv: "staat", ond: "De muur" },
+                { text: "De beer gromt.", pv: "gromt", ond: "De beer" },
+                { text: "De aap klimt.", pv: "klimt", ond: "De aap" },
+                { text: "De vis hapt.", pv: "hapt", ond: "De vis" },
+                { text: "De bij steekt.", pv: "steekt", ond: "De bij" },
+                { text: "De worm kruipt.", pv: "kruipt", ond: "De worm" },
+                { text: "Het dak steunt.", pv: "steunt", ond: "Het dak" },
+                { text: "De radio speelt.", pv: "speelt", ond: "De radio" },
+                { text: "De dief vlucht.", pv: "vlucht", ond: "De dief" },
+                { text: "De held helpt.", pv: "helpt", ond: "De held" },
+                { text: "De arts kijkt.", pv: "kijkt", ond: "De arts" },
+                { text: "De gids loopt.", pv: "loopt", ond: "De gids" },
+                { text: "De zus roept.", pv: "roept", ond: "De zus" },
+                { text: "De broer wint.", pv: "wint", ond: "De broer" },
+                { text: "De brief komt.", pv: "komt", ond: "De brief" },
+                { text: "Het geld telt.", pv: "telt", ond: "Het geld" },
+                { text: "De boom valt.", pv: "valt", ond: "De boom" },
+                { text: "Het mes snijdt.", pv: "snijdt", ond: "Het mes" },
+                { text: "De zeep schuimt.", pv: "schuimt", ond: "De zeep" },
+                { text: "De soep geurt.", pv: "geurt", ond: "De soep" },
+                { text: "De kaas smelt.", pv: "smelt", ond: "De kaas" },
+                { text: "De bal botst.", pv: "botst", ond: "De bal" },
+                { text: "De band knapt.", pv: "knapt", ond: "De band" },
+                { text: "Het wiel draait.", pv: "draait", ond: "Het wiel" },
+                { text: "De motor rookt.", pv: "rookt", ond: "De motor" },
+                { text: "De ketting breekt.", pv: "breekt", ond: "De ketting" },
+                { text: "De boot vaart.", pv: "vaart", ond: "De boot" },
+                { text: "Het anker zinkt.", pv: "zinkt", ond: "Het anker" },
+                { text: "De roeispaan breekt.", pv: "breekt", ond: "De roeispaan" },
+                { text: "De golf slaat.", pv: "slaat", ond: "De golf" },
+                { text: "De storm raast.", pv: "raast", ond: "De storm" },
+                { text: "De mist komt.", pv: "komt", ond: "De mist" },
+                { text: "De vlag waait.", pv: "waait", ond: "De vlag" },
+                { text: "Het touw houdt.", pv: "houdt", ond: "Het touw" },
+                { text: "De spijker klemt.", pv: "klemt", ond: "De spijker" },
+                { text: "De hamer slaat.", pv: "slaat", ond: "De hamer" },
+                { text: "De zaag zaagt.", pv: "zaagt", ond: "De zaag" },
+                { text: "De lijm plakt.", pv: "plakt", ond: "De lijm" },
+                { text: "Het slot klikt.", pv: "klikt", ond: "Het slot" },
+                { text: "De sleutel draait.", pv: "draait", ond: "De sleutel" },
+                { text: "De schat ligt.", pv: "liegt", ond: "De schat" },
+                { text: "De kaart wijst.", pv: "wijst", ond: "De kaart" },
+                { text: "De weg stopt.", pv: "stopt", ond: "De weg" },
+                { text: "Het doel staat.", pv: "staat", ond: "Het doel" }
+            ],
+            medium: [
+                { text: "De grote hond slaapt in de korf.", pv: "slaapt", ond: "De grote hond" },
+                { text: "De vlijtige kok bakt een lekkere taart.", pv: "bakt", ond: "De vlijtige kok" },
+                { text: "De kleine vogel vliegt hoog in de lucht.", pv: "vliegt", ond: "De kleine vogel" },
+                { text: "Het jonge kind speelt buiten met de bal.", pv: "speelt", ond: "Het jonge kind" },
+                { text: "Gisteren fietste de jongen snel naar school.", pv: "fietste", ond: "de jongen" },
+                { text: "In de winter drinkt het meisje chocolademelk.", pv: "drinkt", ond: "het meisje" },
+                { text: "De meester controleert al het huiswerk.", pv: "controleert", ond: "De meester" },
+                { text: "Plotseling rende de bange kat hard weg.", pv: "rende", ond: "de bange kat" },
+                { text: "Vroeg in de ochtend zingen de vogels.", pv: "zingen", ond: "de vogels" },
+                { text: "De snelle auto rijdt door de straat.", pv: "rijdt", ond: "De snelle auto" },
+                { text: "Vader wast zaterdag de vuile ramen.", pv: "wast", ond: "Vader" },
+                { text: "Moeder kookt vanavond een gezonde maaltijd.", pv: "kookt", ond: "Moeder" },
+                { text: "De oude man loopt met een wandelstok.", pv: "loopt", ond: "De oude man" },
+                { text: "De jonge dokter helpt de zieke man.", pv: "helpt", ond: "De jonge dokter" },
+                { text: "Op het veld groeien mooie bloemen.", pv: "groeien", ond: "mooie bloemen" },
+                { text: "De postbode brengt een zwaar pakket.", pv: "brengt", ond: "De postbode" },
+                { text: "In de vijver zwemmen drie eenden.", pv: "zwemmen", ond: "drie eenden" },
+                { text: "De dief stal een dure fiets.", pv: "stal", ond: "De dief" },
+                { text: "De politie zoekt de verborgen buit.", pv: "zoekt", ond: "De politie" },
+                { text: "De kapper knipt het haar kort.", pv: "knipt", ond: "De kapper" },
+                { text: "De timmerman bouwt een stevige tafel.", pv: "bouwt", ond: "De timmerman" },
+                { text: "Onze juf vertelt een spannend verhaal.", pv: "vertelt", ond: "Onze juf" },
+                { text: "De children maken een grote tekening.", pv: "maken", ond: "De kinderen" },
+                { text: "De speler scoort een prachtig doelpunt.", pv: "scoort", ond: "De speler" },
+                { text: "Elke avond leest opa de krant.", pv: "leest", ond: "opa" },
+                { text: "De baby slaapt al uren achtereen.", pv: "slaapt", ond: "De baby" },
+                { text: "De tuinman snoeit de groene heg.", pv: "snoeit", ond: "De tuinman" },
+                { text: "Mijn zusje zoekt haar rode schoen.", pv: "zoekt", ond: "Mijn zusje" },
+                { text: "De schilder verft de houten deur.", pv: "verft", ond: "De schilder" },
+                { text: "In de keuken staat een koelkast.", pv: "staat", ond: "een koelkast" },
+                { text: "De felle zon verwarmt het strand.", pv: "verwarmt", ond: "De felle zon" },
+                { text: "De koude wind waait door de bomen.", pv: "waait", ond: "De koude wind" },
+                { text: "De matroos poetst het houten dek.", pv: "poetst", ond: "De matroos" },
+                { text: "Het vliegtuig landt op de landingsbaan.", pv: "landt", ond: "Het vliegtuig" },
+                { text: "De muzikant speelt een vrolijk lied.", pv: "speelt", ond: "De muzikant" },
+                { text: "De ober brengt de warme soep.", pv: "brengt", ond: "De ober" },
+                { text: "De gids wijst de juiste weg.", pv: "wijst", ond: "De gids" },
+                { text: "Het paard springt over de hindernis.", pv: "springt", ond: "Het paard" },
+                { text: "De visser vangt een dikke vis.", pv: "vangt", ond: "De visser" },
+                { text: "De jager volgt het spoor.", pv: "volgt", ond: "De jager" },
+                { text: "De acteur leert zijn moeilijke tekst.", pv: "leert", ond: "De acteur" },
+                { text: "De bakker bakt vers brood.", pv: "bakt", ond: "De bakker" },
+                { text: "De slager snijdt het malse vlees.", pv: "snijdt", ond: "De slager" },
+                { text: "De wekker gaat om zeven uur.", pv: "gaat", ond: "De wekker" },
+                { text: "De tandarts controleert mijn gebit.", pv: "controleert", ond: "De tandarts" },
+                { text: "De clown maakt een gekke sprong.", pv: "maakt", ond: "De clown" },
+                { text: "Het publiek klapt na de voorstelling.", pv: "klapt", ond: "Het publiek" },
+                { text: "De boer melkt de bonte koeien.", pv: "melkt", ond: "De boer" },
+                { text: "De monteur repareert de kapotte motor.", pv: "repareert", ond: "De monteur" },
+                { text: "De fotograaf maakt een mooie foto.", pv: "maakt", ond: "De fotograaf" },
+                // Nieuwe toevoegingen Niveau 2 (51-100)
+                { text: "De slimme leerling maakt de moeilijke som.", pv: "maakt", ond: "De slimme leerling" },
+                { text: "Elke middag eet de jongen een appel.", pv: "eet", ond: "De jongen" },
+                { text: "De grijze muis snoept van de kaas.", pv: "snoept", ond: "De grijze muis" },
+                { text: "In het museum hangen dure schilderijen.", pv: "hangen", ond: "dure schilderijen" },
+                { text: "De harde knal schrikte de vogels op.", pv: "schrikte", ond: "De harde knal" },
+                { text: "Vorig jaar kocht mijn oom een boot.", pv: "kocht", ond: "mijn oom" },
+                { text: "De dolfijn springt hoog uit het water.", pv: "springt", ond: "De dolfijn" },
+                { text: "In het weekend bakt oma lekkere wafels.", pv: "bakt", ond: "oma" },
+                { text: "De brandweer blust de grote brand snel.", pv: "blust", ond: "De brandweer" },
+                { text: "De bibliotheek leent veel boeken uit.", pv: "leent", ond: "De bibliotheek" },
+                { text: "Mijn broer spaart zeldzame munten.", pv: "spaart", ond: "Mijn broer" },
+                { text: "De buschauffeur remt voor het rode licht.", pv: "remt", ond: "De buschauffeur" },
+                { text: "De jonge speler trapt de bal weg.", pv: "trapt", ond: "De jonge speler" },
+                { text: "In de herfst vallen de bruine bladeren.", pv: "vallen", ond: "de bruine bladeren" },
+                { text: "De goudvis zwemt rondjes in de kom.", pv: "zwemt", ond: "De goudvis" },
+                { text: "Mijn trouwe hond wacht bij de voordeur.", pv: "wacht", ond: "Mijn trouwe hond" },
+                { text: "De metselaar bouwt een nieuwe muur.", pv: "bouwt", ond: "De metselaar" },
+                { text: "De imker verzamelt de zoete honing.", pv: "verzamelt", ond: "De imker" },
+                { text: "Het dikke boek ligt op de tafel.", pv: "liegt", ond: "Het dikke boek" },
+                { text: "Gisteren verloor ik mijn groene pen.", pv: "verloor", ond: "ik" },
+                { text: "De slak kruipt langzaam over het pad.", pv: "kruipt", ond: "De slak" },
+                { text: "In de dierentuin brullen de wilde leeuwen.", pv: "brullen", ond: "de wilde leeuwen" },
+                { text: "De ijverige student studeert voor het examen.", pv: "studeert", ond: "De ijverige student" },
+                { text: "De warme sjaal beschermt tegen de kou.", pv: "beschermt", ond: "De warme sjaal" },
+                { text: "De boswachter telt de herten in het bos.", pv: "telt", ond: "De boswachter" },
+                { text: "De scherpe schaar knipt het papier gemakkelijk.", pv: "knipt", ond: "De scherpe schaar" },
+                { text: "Elke ochtend bezorgt de krantenbezorger de krant.", pv: "bezorgt", ond: "de krantenbezorger" },
+                { text: "De vrachtwagen vervoert zware machines.", pv: "vervoert", ond: "De vrachtwagen" },
+                { text: "De toerist fotografeert de oude kerktoren.", pv: "fotografeert", ond: "De toerist" },
+                { text: "De gitaar maakt een prachtig geluid.", pv: "maakt", ond: "De gitaar" },
+                { text: "In de schuur staat een splinternieuwe fiets.", pv: "staat", ond: "een splinternieuwe fiets" },
+                { text: "De kapitein stuurt het schip naar het westen.", pv: "stuurt", ond: "De kapitein" },
+                { text: "De agent deelt een boete uit.", pv: "deelt", ond: "De agent" },
+                { text: "De boer oogst het rijpe graan.", pv: "oogst", ond: "De boer" },
+                { text: "Mijn moeder wast de vuile kleren.", pv: "wast", ond: "Mijn moeder" },
+                { text: "De zieke jongen drinkt warme thee.", pv: "drinkt", ond: "De zieke jongen" },
+                { text: "In de nacht schijnt de heldere maan.", pv: "schijnt", ond: "de heldere maan" },
+                { text: "De postbode stopt de brief in de bus.", pv: "stopt", ond: "De postbode" },
+                { text: "De wekker rinkelt elke ochtend vroeg.", pv: "rinkelt", ond: "De wekker" },
+                { text: "De vuilnisman leegt de grijze kliko.", pv: "leegt", ond: "De vuilnisman" },
+                { text: "Het schaap graast rustig in de wei.", pv: "graast", ond: "Het schaap" },
+                { text: "De meeuw vliegt laag over de zee.", pv: "vliegt", ond: "De meeuw" },
+                { text: "De timmerman repareert de krakende trap.", pv: "repareert", ond: "De timmerman" },
+                { text: "Onze kat vangt soms een muis.", pv: "vangt", ond: "Onze kat" },
+                { text: "De wielrenner wins de zware etappe.", pv: "wint", ond: "De wielrenner" },
+                { text: "Het koude ijs smelt in de zon.", pv: "smelt", ond: "Het koude ijs" },
+                { text: "De winkelier opent de zware deur.", pv: "opent", ond: "De winkelier" },
+                { text: "De dirigent leidt het grote orkest.", pv: "leidt", ond: "De dirigent" },
+                { text: "De kangoeroe springt met grote sprongen.", pv: "springt", ond: "De kangoeroe" },
+                { text: "De kok snijdt de rode uien.", pv: "snijdt", ond: "De kok" }
+            ],
+            hard: [
+                { text: "Tijdens de spannende wedstrijd scoorde de behendige spits het beslissende doelpunt.", pv: "scoorde", ond: "De behendige spits" },
+                { text: "Ondanks de harde wind voeren de ervaren vissers vroeg uit.", pv: "voeren", ond: "de ervaren vissers" },
+                { text: "In het holst van de nacht zochten de agenten naar aanwijzingen.", pv: "zochten", ond: "de agenten" },
+                { text: "De jonge onderzoeker presenteerde gisteravond zijn nieuwste wetenschappelijke bevindingen.", pv: "presenteerde", ond: "De jonge onderzoeker" },
+                { text: "Na de hevige storm herstelden de hardwerkende monteurs de stroomvoorziening.", pv: "herstelden", ond: "de hardwerkende monteurs" },
+                { text: "Gedurende de vakantie lazen de gemotiveerde studenten veel boeken.", pv: "lazen", ond: "de gemotiveerde studenten" },
+                { text: "In de prachtig aangelegde tuin bloeiden de zeldzame rozen.", pv: "bloeiden", ond: "de zeldzame rozen" },
+                { text: "Zonder aarzelen sprong de dappere badmeester in het diepe water.", pv: "sprong", ond: "de dappere badmeester" },
+                { text: "Tijdens de drukke spitsuren weigerde de oude locomotief plotseling dienst.", pv: "weigerde", ond: "de oude locomotief" },
+                { text: "De vriendelijke buurtbewoners organiseerden vorig jaar een groot straatfeest.", pv: "organiseerden", ond: "De vriendelijke buurtbewoners" },
+                { text: "Met veel precisie schilderde de kunstenaar een indrukwekkend portret.", pv: "schilderde", ond: "de kunstenaar" },
+                { text: "Vlak voor de finish haalde de wielrenner zijn concurrent in.", pv: "haalde", ond: "de wielrenner" },
+                { text: "In het donkere bos huilden de hongerige wolven hard.", pv: "huilden", ond: "de hongerige wolven" },
+                { text: "De ervaren kapitein loodste het gigantische schip veilig de haven binnen.", pv: "loodste", ond: "De ervaren kapitein" },
+                { text: "Vanwege de hevige regenval overstroomden de smalle sloten in de polder.", pv: "overstroomden", ond: "de smalle sloten in de polder" },
+                { text: "Met luid gejuich ontving het enthousiaste publiek de bekende popster.", pv: "ontving", ond: "het enthousiaste publiek" },
+                { text: "Tijdens de vergadering bespraken de directeuren de nieuwe plannen.", pv: "bespraken", ond: "de directeuren" },
+                { text: "Ondanks de vroege ochtend stonden er al veel mensen te wachten.", pv: "stonden", ond: "veel mensen" },
+                { text: "De archeologen vonden na lang graven een eeuwenoud skelet.", pv: "vonden", ond: "De archeologen" },
+                { text: "Met behulp van een telescoop bestudeerde de astronoom de sterrenhemel.", pv: "bestudeerde", ond: "de astronoom" },
+                { text: "In het sfeervolle restaurant serveerde de vriendelijke ober een heerlijk diner.", pv: "serveerde", ond: "de vriendelijke ober" },
+                { text: "De jonge muzikanten repeteerden urenlang voor het belangrijke concert.", pv: "repeteerden", ond: "De jonge muzikanten" },
+                { text: "Vanwege een technische storing vertrokken de treinen met grote vertraging.", pv: "vertrokken", ond: "de treinen" },
+                { text: "De attente voorbijganger waarschuwde direct de hulpdiensten bij het ongeluk.", pv: "waarschuwde", ond: "De attente voorbijganger" },
+                { text: "Tijdens de les legde de enthousiaste leraar de moeilijke grammatica uit.", pv: "legde", ond: "de enthousiaste leraar" },
+                { text: "In het dichtbegroeide oerwoud ontdekten de biologen een nieuwe diersoort.", pv: "ontdekten", ond: "de biologen" },
+                { text: "Met veel geduld legde de grootvader de spelregels aan zijn kleinzoon uit.", pv: "legde", ond: "de grootvader" },
+                { text: "De ervaren chirurgen voerden een uiterst gecompliceerde operatie uit.", pv: "voerden", ond: "De ervaren chirurgen" },
+                { text: "Na het behalen van de overwinning vierden de spelers een groot feest.", pv: "vierden", ond: "de spelers" },
+                { text: "In de moderne bibliotheek zochten de studenten naar relevante informatie.", pv: "zochten", ond: "de studenten" },
+                { text: "De waakzame herdershond beschermde de kudde schapen tegen het gevaar.", pv: "beschermde", ond: "De waakzame herdershond" },
+                { text: "Tijdens de wintermaanden trekken veel vogels naar warmere landen.", pv: "trekken", ond: "veel vogels" },
+                { text: "Met behulp van een graafmachine legden de bouwvakkers de fundering aan.", pv: "legden", ond: "de bouwvakkers" },
+                { text: "De bekende schrijfster signeerde na de lezing haar nieuwste boek.", pv: "signeerde", ond: "De bekende schrijfster" },
+                { text: "Vanwege de dichte mist waarschuwde het KNMI alle weggebruikers.", pv: "waarschuwde", ond: "het KNMI" },
+                { text: "In het drukke winkelcentrum openden gisteren drie nieuwe kledingwinkels.", pv: "openden", ond: "drie nieuwe kledingwinkels" },
+                { text: "De deskundige jury koos unaniem het beste ontwerp.", pv: "koos", ond: "De deskundige jury" },
+                { text: "Tijdens de warme zomerdag zochten de toeristen verkoeling in de zee.", pv: "zochten", ond: "de toeristen" },
+                { text: "Met een harde knal barstte de mooie ballon uit elkaar.", pv: "barstte", ond: "de mooie ballon" },
+                { text: "De jonge ondernemer startte onlangs een succesvol internetbedrijf.", pv: "startte", ond: "De jonge ondernemer" },
+                { text: "In de vroege middeleeuwen bouwden de ridders een onneembaar kasteel.", pv: "bouwden", ond: "de ridders" },
+                { text: "De harde wind veroorzaakte veel schade aan de daken.", pv: "veroorzaakte", ond: "De harde wind" },
+                { text: "Tijdens het festival dansten de bezoekers vrolijk in de regen.", pv: "dansten", ond: "de bezoekers" },
+                { text: "Met behulp van een kompas vonden de wandelaars the juiste route.", pv: "vonden", ond: "de wandelaars" },
+                { text: "De boze bewoners protesteerden luidkeels tegen de komst van de snelweg.", pv: "protesteerden", ond: "De boze bewoners" },
+                { text: "In het sfeervolle theater speelden de acteurs een indrukwekkend drama.", pv: "speelden", ond: "de acteurs" },
+                { text: "De snelle bezorger bracht de bestelde pizza binnen tien minuten.", pv: "bracht", ond: "De snelle bezorger" },
+                { text: "Tijdens de spannende finale scoorde het team in de laatste minuut.", pv: "scoorde", ond: "het team" },
+                { text: "Met veel kabaal stortte de oude fabriekshal volledig in.", pv: "stortte", ond: "de oude fabriekshal" },
+                { text: "De jonge ballerina oefende dagelijks haar moeilijke pirouettes.", pv: "oefende", ond: "De jonge ballerina" },
+                // Nieuwe toevoegingen Niveau 3 (51-100)
+                { text: "Ondanks de enorme tijdsdruk voltooiden de architecten het ambitieuze bouwproject op tijd.", pv: "voltooiden", ond: "de architecten" },
+                { text: "Tijdens de hevige vulkaanuitbarsting ontvluchtten de bange eilandbewoners hun dorpen.", pv: "ontvluchtten", ond: "de bange eilandbewoners" },
+                { text: "Met uiterste concentratie ontmantelde de ervaren explosievenexpert de gevaarlijke bomb.", pv: "ontmantelde", ond: "de ervaren explosievenexpert" },
+                { text: "Gedurende het spectaculaire concert zongen duizenden dolenthousiaste fans luidkeels mee.", pv: "zongen", ond: "duizenden dolenthousiaste fans" },
+                { text: "Vanwege een plotselinge stroomstoring kwamen de reizigers urenlang vast te zitten in de metro.", pv: "kwamen", ond: "de reizigers" },
+                { text: "De vlijtige laboranten ontdekten na jarenlang onderzoek een effectief medicijn.", pv: "ontdekten", ond: "De vlijtige laboranten" },
+                { text: "In het dichtbevolkte stadscentrum protesteerden honderden milieuactivisten tegen de luchtvervuiling.", pv: "protesteerden", ond: "honderden milieuactivisten" },
+                { text: "Met behulp van geavanceerde satellietbeelden voorspelden de meteorologen de naderende orkaan.", pv: "voorspelden", ond: "de meteorologen" },
+                { text: "Tijdens de middeleeuwse veldslagen verdedigden de dappere ridders hun koninkrijk.", pv: "verdedigden", ond: "de dappere ridders" },
+                { text: "De deskundige accountants controleerden nauwkeurig de uitgebreide jaarcijfers van het bedrijf.", pv: "controleerden", ond: "De deskundige accountants" },
+                { text: "Ondanks de ijskoude wintertemperaturen trainden de professionele atleten dagelijks buiten.", pv: "trainden", ond: "de professionele atleten" },
+                { text: "In de prachtig gerestaureerde concertzaal speelde de jonge pianist een schitterende sonate.", pv: "speelde", ond: "de jonge pianist" },
+                { text: "Vanwege een ernstig ongeval sloot de verkeerspolitie de snelweg urenlang af.", pv: "sloot", ond: "de verkeerspolitie" },
+                { text: "Met veel bewondering bekeken de vele museumbezoekers de unieke kunstwerken.", pv: "bekeken", ond: "de vele museumbezoekers" },
+                { text: "Gedurende de intensieve hoorzitting beantwoordde de minister alle kritische vragen.", pv: "beantwoordde", ond: "de minister" },
+                { text: "De internationale ruimtestations maken dagelijks tientallen rondjes om onze aarde.", pv: "maken", ond: "De internationale ruimtestations" },
+                { text: "Dankzij de snelle interventie van de brandweer bleef de schade beperkt.", pv: "bleef", ond: "de schade" },
+                { text: "In het donkere, diepe water zochten de marineduikers naar het gezonken schip.", pv: "zochten", ond: "de marineduikers" },
+                { text: "Met luide stem verkondigde de strenge rechter het definitieve vonnis.", pv: "verkondigde", ond: "de strenge rechter" },
+                { text: "Tijdens de feestelijke openingsceremonie knipte de trotse burgemeester het lint door.", pv: "knipte", ond: "de trotse burgemeester" },
+                { text: "De jonge softwareontwikkelaars lanceerden gisteren hun innovatieve mobiele applicatie.", pv: "lanceerden", ond: "De jonge softwareontwikkelaars" },
+                { text: "Vanwege de aanhoudende droogte mislukte de graanoogst van de hardwerkende boeren.", pv: "mislukte", ond: "de graanoogst van de hardwerkende boeren" },
+                { text: "In het uitgestrekte natuurreservaat beschermen de rangers de bedreigde diersoorten.", pv: "beschermen", ond: "de rangers" },
+                { text: "Met grote precisie manoeuvreerde de ervaren chauffeur de lange vrachtwagen door de smalle straat.", pv: "manoeuvreerde", ond: "de ervaren chauffeur" },
+                { text: "Tijdens de politieke debatten bespraken de verschillende partijen het nieuwe zorgstelsel.", pv: "bespraken", ond: "de verschillende partijen" },
+                { text: "De enthousiaste boswachters gaven afgelopen weekend een interessante rondleiding.", pv: "gaven", ond: "De enthousiaste boswachters" },
+                { text: "Ondanks de slechte weersomstandigheden bereikten de bergbeklimmers de hoge bergtop.", pv: "bereikten", ond: "de bergbeklimmers" },
+                { text: "In de drukke haven losten de grote kranen de gigantische containerschepen.", pv: "loosten", ond: "de grote kranen" },
+                { text: "Met veel enthousiasme presenteerden de studenten hun creatieve afstudeerprojecten.", pv: "presenteerden", ond: "de studenten" },
+                { text: "Tijdens de spannende rechtzaak pleitte de bekende advocaat voor de vrijspraak van zijn cliënt.", pv: "pleitte", ond: "de bekende advocaat" },
+                { text: "De ervaren chirurgen voerden een zeldzame harttransplantatie succesvol uit.", pv: "voerden", ond: "De ervaren chirurgen" },
+                { text: "Vanwege de hevige sneeuwval annuleerde de luchtvaartmaatschappij alle vluchten.", pv: "annuleerde", ond: "de luchtvaartmaatschappij" },
+                { text: "In het historische stadscentrum restaureerden de vakmensen de oude gevels.", pv: "restaureerden", ond: "de vakmensen" },
+                { text: "Met indrukwekkende sprongen verbaasden de turners het massaal toegestroomde publiek.", pv: "verbaasden", ond: "de turners" },
+                { text: "Gedurende de archeologische opgravingen vonden de onderzoekers gouden munten.", pv: "vonden", ond: "de onderzoekers" },
+                { text: "De waakzame grenswachters controleerden alle passerende voertuigen grondig.", pv: "controleerden", ond: "De waakzame grenswachters" },
+                { text: "Dankzij de moderne technologie lokaliseerden de reddingswerkers de vermiste wandelaars snel.", pv: "lokaliseerden", ond: "de reddingswerkers" },
+                { text: "Tijdens de zware storm braken er verschillende dikke takken van de bomen.", pv: "braken", ond: "er verschillende dikke takken van de bomen" },
+                { text: "De vriendelijke stewardessen verzorgden de passagiers uitstekend tijdens de lange vlucht.", pv: "verzorgden", ond: "De vriendelijke stewardessen" },
+                { text: "In de scheikundige fabriek produceerden de machines dag en nacht plastic korrels.", pv: "produceerden", ond: "de machines" },
+                { text: "Met behulp van speciale honden zocht de douane naar verboden middelen.", pv: "zocht", ond: "de douane" },
+                { text: "Ondanks de felle tegenstand won het jonge team de belangrijke bekerfinale.", pv: "won", ond: "het jonge team" },
+                { text: "De deskundige makelaar taxeerde de waarde van het monumentale pand.", pv: "taxeerde", ond: "De deskundige makelaar" },
+                { text: "Tijdens de gezellige familiereünie bekeken de familieleden oude fotoalbums.", pv: "bekeken", ond: "de familieleden" },
+                { text: "De automatische systemen filteren het schadelijke vuil uit het drinkwater.", pv: "filteren", ond: "De automatische systemen" },
+                { text: "Vanwege een staking reden er gisterochtend geen bussen in de regio.", pv: "reden", ond: "geen bussen" },
+                { text: "In het academisch ziekenhuis bestuderen de professoren zeldzame ziektes.", pv: "bestuderen", ond: "de professoren" },
+                { text: "Met luid trommelgeroffel kondigde de heraut de komst van de koning aan.", pv: "kondigde", ond: "de heraut" },
+                { text: "De fanatieke supporters vlagden urenlang na de gewonnen derby.", pv: "vlagden", ond: "De fanatieke supporters" },
+                { text: "Tijdens de koude winternachten verwarmen de kachels de grote huizen.", pv: "verwarmen", ond: "de kachels" }
+            ]
+        };
+
+        // DOM Elementen
+        const fontSizeSlider = document.getElementById('fontSizeSlider');
+        const fontSizeVal = document.getElementById('fontSizeVal');
+        const lineHeightSlider = document.getElementById('lineHeightSlider');
+        const lineHeightVal = document.getElementById('lineHeightVal');
+        const chkPv = document.getElementById('chkPv');
+        const chkOnd = document.getElementById('chkOnd');
+        const chkNiveauEasy = document.getElementById('chkNiveauEasy');
+        const chkNiveauMedium = document.getElementById('chkNiveauMedium');
+        const chkNiveauHard = document.getElementById('chkNiveauHard');
+        const numZinnen = document.getElementById('numZinnen');
+        const badgeType = document.getElementById('badgeType');
+        const instructieTekst = document.getElementById('instructieTekst');
+        const oefeningenContainer = document.getElementById('oefeningenContainer');
+        const btnGenereer = document.getElementById('btnGenereer');
+
+        // Helperfunctie om arrays willekeurig te schudden (Fisher-Yates)
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Live Styles Updates via Sliders
+        function updateDynamicStyles() {
+            const fSize = fontSizeSlider.value;
+            const lHeight = lineHeightSlider.value;
+
+            fontSizeVal.textContent = fSize;
+            lineHeightVal.textContent = lHeight;
+
+            document.querySelectorAll('.zin-tekst').forEach(el => {
+                el.style.fontSize = `${fSize}px`;
+            });
+
+            document.querySelectorAll('.zin-item').forEach(el => {
+                el.style.marginBottom = `${lHeight}px`;
+            });
+        }
+
+        // Genereer de oefeningen
+        function genereerOefening() {
+            const showPv = chkPv.checked;
+            const showOnd = chkOnd.checked;
+            
+            let instructieDelen = [];
+            let badgeDelen = [];
+
+            if (showPv) {
+                instructieDelen.push("Omcirkel de persoonsvorm.");
+                badgeDelen.push("PV");
+            }
+            if (showOnd) {
+                instructieDelen.push("Onderstreep het onderwerp.");
+                badgeDelen.push("OND");
+            }
+
+            if (!showPv && !showOnd) {
+                badgeType.textContent = "GEEN FOCUS";
+                instructieTekst.textContent = "Kies minstens één focus (pv of ond) in de instellingen.";
+                oefeningenContainer.innerHTML = '';
+                return;
+            }
+
+            badgeType.textContent = badgeDelen.join(" + ");
+            instructieTekst.textContent = instructieDelen.join(" ");
+
+            // Verzamel geselecteerde niveaus
+            let samengesteldePool = [];
+            if (chkNiveauEasy.checked) samengesteldePool = samengesteldePool.concat(zinnenDatabase.easy);
+            if (chkNiveauMedium.checked) samengesteldePool = samengesteldePool.concat(zinnenDatabase.medium);
+            if (chkNiveauHard.checked) samengesteldePool = samengesteldePool.concat(zinnenDatabase.hard);
+
+            if (samengesteldePool.length === 0) {
+                oefeningenContainer.innerHTML = '<div class="text-xs text-red-500 font-bold uppercase">Kies minstens één niveau in de instellingen.</div>';
+                return;
+            }
+
+            let werkPool = [...samengesteldePool];
+            shuffle(werkPool);
+
+            let gevraagdAantal = parseInt(numZinnen.value) || 15;
+            if (gevraagdAantal < 1) gevraagdAantal = 1;
+            
+            numZinnen.max = werkPool.length;
+            const weergaveAantal = Math.min(werkPool.length, gevraagdAantal);
+            const teTonenZinnen = werkPool.slice(0, weergaveAantal);
+
+            const gekozenLayout = document.querySelector('input[name="layoutKols"]:checked').value;
+            if (gekozenLayout === "2") {
+                oefeningenContainer.classList.remove('grid-cols-1');
+                oefeningenContainer.classList.add('grid-cols-2');
+            } else {
+                oefeningenContainer.classList.remove('grid-cols-2');
+                oefeningenContainer.classList.add('grid-cols-1');
+            }
+
+            oefeningenContainer.innerHTML = '';
+
+            teTonenZinnen.forEach((zin) => {
+                const itemHTML = `
+                    <div class="zin-item pb-1 break-inside-avoid">
+                        <div class="zin-tekst font-medium text-black leading-relaxed tracking-wide">${zin.text}</div>
+                    </div>
+                `;
+                oefeningenContainer.innerHTML += itemHTML;
+            });
+
+            updateDynamicStyles();
+        }
+
+        // Event Listeners voor Live Updates & Knoppen
+        fontSizeSlider.addEventListener('input', updateDynamicStyles);
+        lineHeightSlider.addEventListener('input', updateDynamicStyles);
+        btnGenereer.addEventListener('click', genereerOefening);
+
+        document.querySelectorAll('input[name="layoutKols"]').forEach(radio => {
+            radio.addEventListener('change', genereerOefening);
+        });
+
+        // Initialisatie bij laden van de pagina
+        window.addEventListener('DOMContentLoaded', () => {
+            genereerOefening();
+        });
+    </script>
+</body>
+</html>
